@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sajal Srivastava | Finance &amp; Operations Analyst – Product Control, Valuation &amp; Risk</title>
+  <meta name="description" content="Sajal Srivastava — Finance & Operations Analyst (PGDM Finance, NISM Series XV) in Varanasi, India (Open to Pune / Chennai / PAN India). Banking operations, month-end close, reconciliations, financial modeling, valuation & risk analytics.">
+  <meta property="og:title" content="Sajal Srivastava | Finance & Operations Analyst">
+  <meta property="og:description" content="Product Control & Valuation • Banking Operations • Financial Modeling • PySpark/SQL Risk Analytics. Reconciled FY21–25 HDFC Bank model, 150K+ records risk engine, and bank fundamental deep dives.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#060d18">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314e0b8'/><text x='50' y='68' font-size='58' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23060d18'>₹</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060d18',
+              900: '#0a1524',
+              850: '#0c1a2e',
+              800: '#10253e',
+              700: '#1e3a55',
+              600: '#2a4d6e'
+            },
+            mint: '#14e0b8',
+            skyaccent: '#5aa9ff',
+            gold: '#f5c86e'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #060d18;
+      --bg2: #0a1524;
+      --panel: #0c1a2e;
+      --panel2: #10253e;
+      --line: #1e3a55;
+      --line2: #2a4d6e;
+      --text: #eef5ff;
+      --muted: #9db1c8;
+      --mint: #14e0b8;
+      --blue: #5aa9ff;
+      --gold: #f5c86e;
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1000px 500px at 85% -5%, #14365c 0%, transparent 60%),
+        radial-gradient(800px 400px at 0% 10%, #0e2f3a 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    #progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--mint));
+      z-index: 150;
+      box-shadow: 0 0 12px rgba(20, 224, 184, 0.45);
+      transition: width 0.1s ease-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1a334d;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #14e0b8;
+      cursor: pointer;
+      border: 2px solid #060d18;
+      box-shadow: 0 0 10px rgba(20, 224, 184, 0.5);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #14e0b8;
+      cursor: pointer;
+      border: 2px solid #060d18;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint selection:text-navy-950">
+  <!-- Scroll Progress Bar -->
+  <div id="progress"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-navy-950/90 backdrop-blur-md border-b border-navy-700">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between">
+      <a href="#" class="font-extrabold text-lg sm:text-xl tracking-wide text-white">
+        SAJAL <span class="text-mint">SRIVASTAVA</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-[#9db1c8]">
+        <a href="#dashboard" class="hover:text-mint transition-colors">Dashboard</a>
+        <a href="#valuation" class="hover:text-mint transition-colors">Valuation</a>
+        <a href="#projects" class="hover:text-mint transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-mint transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-mint transition-colors">Skills</a>
+        <a href="#markets" class="hover:text-mint transition-colors">Markets</a>
+        <a href="#contact" class="hover:text-mint transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="mobileMenuBtn" aria-label="Toggle Menu"
+                class="md:hidden p-2.5 rounded-xl border border-navy-600 text-white hover:border-mint transition-colors">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-b border-navy-700 px-6 py-4 flex-col gap-3 text-sm font-medium text-[#9db1c8]">
+      <a href="#dashboard" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Dashboard</a>
+      <a href="#valuation" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Valuation</a>
+      <a href="#projects" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Projects</a>
+      <a href="#experience" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Experience</a>
+      <a href="#skills" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Skills</a>
+      <a href="#markets" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Markets</a>
+      <a href="#contact" class="py-1.5 hover:text-mint" onclick="closeMobileMenu()">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 lg:py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 bg-[#0b2b26] border border-[#1e5f55] text-[#7ef0d4] text-xs font-bold px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-mint live-dot"></span>
+          <span>OPEN TO WORK · Pune · Chennai · PAN India</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mt-5 mb-4 text-white">
+          Numbers tell stories. <span class="text-mint">Analysis drives action.</span>
+        </h1>
+
+        <p class="text-[#c2d2e4] text-base sm:text-lg leading-relaxed max-w-2xl">
+          I'm <strong class="text-white">Sajal Srivastava</strong>, a <strong class="text-white">Finance &amp; Operations Analyst</strong> (<strong class="text-mint">PGDM Finance</strong>, <strong class="text-mint">NISM Series XV</strong>) with banking experience at <strong class="text-white">Utkarsh Small Finance Bank</strong> and <strong class="text-white">HDFC Bank</strong>. Focused on <strong class="text-white">Product Control, month-end close, reconciliations, financial modeling &amp; risk analytics</strong> — targeting Analyst roles in Product Control, Valuation &amp; Banking Risk.
+        </p>
+
+        <div class="flex flex-wrap gap-3 my-7">
+          <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-skyaccent to-mint text-navy-950 font-bold text-sm hover:-translate-y-0.5 transition-all shadow-lg">
+            <span>📩</span><span>Hire me for Analyst role</span>
+          </a>
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 border border-navy-600 text-white font-bold text-sm hover:border-mint hover:-translate-y-0.5 transition-all">
+            <span>View 4 case studies</span>
+          </a>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-navy-700/70 text-xs text-[#9db1c8]">
+          <div>
+            <span class="block text-white font-bold text-sm">📍 Varanasi, India</span>
+            Open to Pune, Chennai &amp; PAN India
+          </div>
+          <div>
+            <span class="block text-white font-bold text-sm">✉️ srivastavasajal6393@gmail.com</span>
+            Reply within 24 hrs
+          </div>
+          <div>
+            <span class="block text-white font-bold text-sm">📞 <a href="tel:+916388638445" class="hover:text-mint">+91-6388638445</a></span>
+            Call / WhatsApp available
+          </div>
+          <div>
+            <span class="block text-white font-bold text-sm">🎓 PGDM Finance · NISM Series XV</span>
+            DCF Valuation Modeling Certified
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Hero Card -->
+      <div class="lg:col-span-5">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#122c46] to-[#091827] border border-[#2a4a68] p-6 shadow-2xl">
+          <div class="absolute -right-24 -top-24 w-64 h-64 rounded-full bg-skyaccent/10 pointer-events-none"></div>
+
+          <!-- Profile Header -->
+          <div class="flex items-center gap-3.5 relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-skyaccent to-mint grid place-items-center font-display font-black text-2xl text-navy-950 shrink-0">
+              S
+            </div>
+            <div>
+              <div class="font-bold text-white text-base">Sajal Srivastava</div>
+              <div class="text-xs text-[#9db1c8]">Finance &amp; Operations Analyst · PGDM Finance</div>
+            </div>
+            <span class="ml-auto text-[10px] font-bold tracking-wider text-mint border border-[#2d6a62] bg-[#0b2b26]/70 rounded-full px-2.5 py-1 whitespace-nowrap">
+              ● MODEL VERIFIED
+            </span>
+          </div>
+
+          <!-- SVG Trajectory Curve -->
+          <svg class="w-full h-40 mt-4" viewBox="0 0 400 170" preserveAspectRatio="none" aria-label="Growth trajectory chart">
+            <defs>
+              <linearGradient id="heroChartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14e0b8" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#14e0b8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="42" x2="400" y2="42" stroke="#1e3a55" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="95" x2="400" y2="95" stroke="#1e3a55" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="145" x2="400" y2="145" stroke="#1e3a55" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M0,140 L80,120 L160,125 L240,80 L320,55 L400,30 L400,170 L0,170 Z" fill="url(#heroChartGrad)"/>
+            <path d="M0,140 L80,120 L160,125 L240,80 L320,55 L400,30" fill="none" stroke="#14e0b8" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="80" cy="120" r="4" fill="#14e0b8"/>
+            <circle cx="160" cy="125" r="4" fill="#14e0b8"/>
+            <circle cx="240" cy="80" r="4" fill="#14e0b8"/>
+            <circle cx="320" cy="55" r="4" fill="#14e0b8"/>
+            <circle cx="400" cy="30" r="5" fill="#5aa9ff" stroke="#ffffff" stroke-width="1.5"/>
+          </svg>
+
+          <!-- Animated Counters Grid -->
+          <div class="grid grid-cols-2 gap-3 mt-3 relative z-10">
+            <div class="bg-[#071522] border border-navy-700 rounded-xl p-3.5">
+              <strong class="text-mint text-xl font-extrabold block"><span class="counter" data-target="150">150</span>K+</strong>
+              <span class="text-[11px] text-[#9db1c8]">Banking records processed</span>
+            </div>
+            <div class="bg-[#071522] border border-navy-700 rounded-xl p-3.5">
+              <strong class="text-mint text-xl font-extrabold block"><span class="counter" data-target="4">4</span></strong>
+              <span class="text-[11px] text-[#9db1c8]">Core analytics &amp; valuation projects</span>
+            </div>
+            <div class="bg-[#071522] border border-navy-700 rounded-xl p-3.5">
+              <strong class="text-mint text-xl font-extrabold block">FY21–25</strong>
+              <span class="text-[11px] text-[#9db1c8]">Reconciled HDFC Bank model</span>
+            </div>
+            <div class="bg-[#071522] border border-navy-700 rounded-xl p-3.5">
+              <strong class="text-mint text-xl font-extrabold block"><span class="counter" data-target="15">15</span>+</strong>
+              <span class="text-[11px] text-[#9db1c8]">GL &amp; bank accounts reconciled</span>
+            </div>
+          </div>
+
+          <!-- Skill Pills -->
+          <div class="flex flex-wrap gap-2 mt-4 relative z-10">
+            <span class="text-[11px] font-medium bg-[#13293f] border border-navy-600 px-2.5 py-1 rounded-full text-[#c8d9ec]">Excel Modelling</span>
+            <span class="text-[11px] font-medium bg-[#13293f] border border-navy-600 px-2.5 py-1 rounded-full text-[#c8d9ec]">Python / PySpark</span>
+            <span class="text-[11px] font-medium bg-[#13293f] border border-navy-600 px-2.5 py-1 rounded-full text-[#c8d9ec]">SQL</span>
+            <span class="text-[11px] font-medium bg-[#13293f] border border-navy-600 px-2.5 py-1 rounded-full text-[#c8d9ec]">Product Control</span>
+            <span class="text-[11px] font-medium bg-[#13293f] border border-navy-600 px-2.5 py-1 rounded-full text-[#c8d9ec]">Valuation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 01: Interactive Financial Analytics Dashboard -->
+    <section id="dashboard" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">01 · Proof of Work</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Financial analytics dashboard</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Verified standalone indicators from <code class="text-mint bg-navy-850 px-1.5 py-0.5 rounded">HDFC_Bank_Financial_Model.xlsx</code> (FY21–FY25). Toggle years below to see how financial statements link into ratios and post-merger insights.
+          </p>
+        </div>
+
+        <!-- Year Toggle Buttons -->
+        <div class="flex flex-wrap gap-2.5 my-5" id="yearFilter">
+          <button type="button" data-y="FY21" class="year-btn px-4 py-2 rounded-xl border border-navy-600 bg-[#0f2440] text-[#c6d8eb] text-xs sm:text-sm font-bold hover:border-mint transition-all">FY21</button>
+          <button type="button" data-y="FY22" class="year-btn px-4 py-2 rounded-xl border border-navy-600 bg-[#0f2440] text-[#c6d8eb] text-xs sm:text-sm font-bold hover:border-mint transition-all">FY22</button>
+          <button type="button" data-y="FY23" class="year-btn px-4 py-2 rounded-xl border border-navy-600 bg-[#0f2440] text-[#c6d8eb] text-xs sm:text-sm font-bold hover:border-mint transition-all">FY23</button>
+          <button type="button" data-y="FY24" class="year-btn px-4 py-2 rounded-xl border border-navy-600 bg-[#0f2440] text-[#c6d8eb] text-xs sm:text-sm font-bold hover:border-mint transition-all">FY24</button>
+          <button type="button" data-y="FY25" class="year-btn active px-4 py-2 rounded-xl border border-[#d8f9ef] bg-[#d8f9ef] text-[#062018] text-xs sm:text-sm font-bold transition-all">FY25</button>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-gradient-to-br from-[#112840] to-[#0a1929] border border-navy-700 p-5 hover:-translate-y-1 hover:border-[#3b6688] transition-all">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#9db1c8]">Profit After Tax</label>
+            <strong id="kPAT" class="block text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-1 tabular-nums">₹67,347 Cr</strong>
+            <small id="kPATg" class="text-xs font-semibold text-gold block">+10.7% YoY</small>
+            <p class="text-xs text-[#9db1c8] mt-2">Standalone · post-merger base</p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-[#112840] to-[#0a1929] border border-navy-700 p-5 hover:-translate-y-1 hover:border-[#3b6688] transition-all">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#9db1c8]">CASA Ratio</label>
+            <strong id="kCASA" class="block text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-1 tabular-nums">34.8%</strong>
+            <small id="kCASAn" class="text-xs font-semibold text-gold block">Funding-mix normalization</small>
+            <p class="text-xs text-[#9db1c8] mt-2">Low-cost deposit share trend</p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-[#112840] to-[#0a1929] border border-navy-700 p-5 hover:-translate-y-1 hover:border-[#3b6688] transition-all">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#9db1c8]">Net Interest Margin</label>
+            <strong id="kNIM" class="block text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-1 tabular-nums">3.50%</strong>
+            <small id="kNIMn" class="text-xs font-semibold text-gold block">+10 bps recovery vs FY24</small>
+            <p class="text-xs text-[#9db1c8] mt-2">Core net interest margin</p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-[#112840] to-[#0a1929] border border-navy-700 p-5 hover:-translate-y-1 hover:border-[#3b6688] transition-all">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-[#9db1c8]">Gross NPA</label>
+            <strong id="kGNPA" class="block text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-1 tabular-nums">1.33%</strong>
+            <small id="kGNPAn" class="text-xs font-semibold text-gold block">Net NPA 0.43% · CAR 19.6%</small>
+            <p class="text-xs text-[#9db1c8] mt-2">Reported standalone asset quality</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-[#9db1c8] mt-4">
+          Source: <code class="text-mint">HDFC_Bank_Financial_Model.xlsx</code> (standalone reported figures, FY21–FY25). All 9 model integrity checks verified in workbook.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Justified P/B Valuation Calculator -->
+    <section id="valuation" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">02 · Interactive Model</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Try my valuation logic</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Interactive Justified P/B calculator aligned with my HDFC Bank valuation model (5-yr normalized ROE 16.3%, CAPM Ke 13.5%, g 7.0% → <strong class="text-white">1.43×</strong>; default slider view: ROE 16.0%, Ke 12.0%, g 5.0% → <strong class="text-mint">1.57×</strong>).
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-[#0b1b2c] border border-navy-600 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <!-- Sliders -->
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-[#9db1c8] mb-2">
+                <span>Return on Equity (ROE)</span>
+                <output id="oROE" class="text-mint font-extrabold text-sm">16.0%</output>
+              </div>
+              <input type="range" id="rROE" min="8" max="22" step="0.1" value="16">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-[#9db1c8] mb-2">
+                <span>Cost of Equity (Ke via CAPM)</span>
+                <output id="oCOE" class="text-mint font-extrabold text-sm">12.0%</output>
+              </div>
+              <input type="range" id="rCOE" min="8" max="18" step="0.1" value="12">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-[#9db1c8] mb-2">
+                <span>Terminal Growth Rate (g)</span>
+                <output id="oG" class="text-mint font-extrabold text-sm">5.0%</output>
+              </div>
+              <input type="range" id="rG" min="2" max="9" step="0.1" value="5">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <p class="text-xs text-[#9db1c8]">
+                Formula: <span class="text-white font-medium">Justified P/B = (ROE − g) ÷ (Ke − g)</span>, where Ke = Rf + β × ERP. Requires Ke &gt; g.
+              </p>
+              <button type="button" id="presetHdfcBtn" class="text-xs font-bold text-mint border border-mint/40 bg-mint/10 hover:bg-mint/20 px-3 py-1.5 rounded-lg transition-colors">
+                Load HDFC Model (1.43×)
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Card -->
+          <div class="rounded-2xl bg-[#071522] border border-navy-700 p-6 sm:p-7">
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">Justified P/B Multiple</span>
+            <div id="pbOut" class="text-4xl sm:text-5xl font-black text-mint my-3 tracking-tight">1.57×</div>
+            <p id="pbNote" class="text-sm text-[#c2d2e4] leading-relaxed">
+              At 16.0% ROE, 12.0% Ke, and 5.0% growth, fair value ≈ 1.57× book. Trading above this = rich; below = margin of safety.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-skyaccent to-mint text-navy-950 font-bold text-xs sm:text-sm hover:-translate-y-0.5 transition-all">
+                <span>Discuss my HDFC valuation →</span>
+              </a>
+              <button type="button" id="resetCalcBtn" class="px-4 py-2.5 rounded-xl border border-navy-600 text-xs font-bold text-[#9db1c8] hover:text-white hover:border-mint transition-colors">
+                Reset Default (1.57×)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: 4 Verified Case Studies -->
+    <section id="projects" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">03 · Case Studies</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">4 Core projects recruiters ask about</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Aligned with Product Control, banking risk &amp; equity valuation — each structured around problem, methodology &amp; verified output.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Project 01 -->
+          <article class="reveal rounded-2xl bg-gradient-to-br from-[#0d1d30] to-[#091725] border border-navy-700 p-6 hover:-translate-y-1 hover:border-[#426b91] transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-mint font-extrabold tracking-widest uppercase">PROJECT 01 · MODEL &amp; VALUATION</span>
+                <span class="text-[11px] text-[#bdd6ef] border border-[#365471] rounded-full px-3 py-0.5 whitespace-nowrap">Excel · 15-Tab Model</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-3 mb-2.5">HDFC Bank — Financial Model &amp; Intrinsic Valuation</h3>
+              <p class="text-sm text-[#b6c7da] leading-relaxed">
+                Reconciled FY21–25 standalone 3-statement workbook with common-size, DuPont ROE, FY26E–28E forecast, daily NIFTY beta regression (raw 1.13, Blume 1.08), CAPM (Ke 13.5%), Justified P/B (1.43×), 1-day VaR, and 9 live integrity checks.
+              </p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">3-Statement</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">CAPM &amp; Justified P/B</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">DuPont &amp; VaR</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">9 Integrity Checks</span>
+              </div>
+            </div>
+            <div class="border-l-4 border-mint bg-[#091827] px-3.5 py-2.5 rounded-r-xl text-xs text-[#d7e5f5]">
+              <strong class="text-white">Result:</strong> FY25 PAT ₹67,347 Cr; 5-yr avg ROE 16.3% vs Ke 13.5% (+2.8% spread); reconciled all audit items in workbook.
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="reveal rounded-2xl bg-gradient-to-br from-[#0d1d30] to-[#091725] border border-navy-700 p-6 hover:-translate-y-1 hover:border-[#426b91] transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-mint font-extrabold tracking-widest uppercase">PROJECT 02 · EQUITY RESEARCH</span>
+                <span class="text-[11px] text-[#bdd6ef] border border-[#365471] rounded-full px-3 py-0.5 whitespace-nowrap">Fundamental &amp; Peer Deck</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-3 mb-2.5">HDFC Bank — Equity Research &amp; Fundamental Analysis</h3>
+              <p class="text-sm text-[#b6c7da] leading-relaxed">
+                Comprehensive fundamental deep dive covering post-HDFC Ltd. merger normalization, NIM (3.26%) &amp; CASA (32%) watch-points, CAR (19.6%), GNPA (1.17%), peer multiples vs ICICI, Kotak &amp; Axis, and FII/DII ownership shifts.
+              </p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">Peer Comps</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">CAR 19.6%</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">Post-Merger Analysis</span>
+              </div>
+            </div>
+            <div class="border-l-4 border-mint bg-[#091827] px-3.5 py-2.5 rounded-r-xl text-xs text-[#d7e5f5]">
+              <strong class="text-white">Result:</strong> Trades at 1.87× P/B &amp; 14.2× P/E (below 5-yr P/B floor of 1.94×) — cheap on book due to near-term NIM compression.
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="reveal rounded-2xl bg-gradient-to-br from-[#0d1d30] to-[#091725] border border-navy-700 p-6 hover:-translate-y-1 hover:border-[#426b91] transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-mint font-extrabold tracking-widest uppercase">PROJECT 03 · DEEP DIVE</span>
+                <span class="text-[11px] text-[#bdd6ef] border border-[#365471] rounded-full px-3 py-0.5 whitespace-nowrap">ICICI Bank · NSE: ICICIBANK</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-3 mb-2.5">ICICI Bank — Fundamentals Deep Dive</h3>
+              <p class="text-sm text-[#b6c7da] leading-relaxed">
+                Long-term fundamental evaluation of ICICI Bank: 3-yr revenue &amp; profit CAGR (+16%), Q1 FY27 PAT ₹14,805 Cr (+15.9% YoY), NIM (4.36%), ROE (16% FY26 / 17% 5-yr avg), GNPA (1.38%), CAR (16.84%), and sector multiple comparison.
+              </p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">ROE 16%–17%</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">NIM 4.36%</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">GNPA 1.38%</span>
+              </div>
+            </div>
+            <div class="border-l-4 border-mint bg-[#091827] px-3.5 py-2.5 rounded-r-xl text-xs text-[#d7e5f5]">
+              <strong class="text-white">Result:</strong> Strong return &amp; asset-quality profile; P/E 18.25× (fair vs sector 16.63×) and P/B 2.68× (premium vs sector 2.14×).
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="reveal rounded-2xl bg-gradient-to-br from-[#0d1d30] to-[#091725] border border-navy-700 p-6 hover:-translate-y-1 hover:border-[#426b91] transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-mint font-extrabold tracking-widest uppercase">PROJECT 04 · RISK ENGINE</span>
+                <span class="text-[11px] text-[#bdd6ef] border border-[#365471] rounded-full px-3 py-0.5 whitespace-nowrap">Python · PySpark · SQL</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mt-3 mb-2.5">Enterprise Banking Data Pipeline &amp; Asset-Quality Risk Engine</h3>
+              <p class="text-sm text-[#b6c7da] leading-relaxed">
+                Modular Python &amp; PySpark ETL pipeline processing 150,000+ synthetic commercial banking records. Spark SQL computes CASA, Gross/Net NPA, LDR &amp; NII trends, flagging branches breaching the 2% Gross NPA risk threshold into High, Critical &amp; Very High tiers via SQLite &amp; Parquet.
+              </p>
+              <div class="flex flex-wrap gap-2 my-4">
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">PySpark ETL</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">Spark SQL</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">2% GNPA Threshold</span>
+                <span class="text-[11px] bg-[#152a41] border border-[#29445f] rounded-md px-2.5 py-1 text-[#cbdcf0]">SQLite &amp; Parquet</span>
+              </div>
+            </div>
+            <div class="border-l-4 border-mint bg-[#091827] px-3.5 py-2.5 rounded-r-xl text-xs text-[#d7e5f5]">
+              <strong class="text-white">Result:</strong> Automated branch-level risk tiering &amp; exception flagging across 150K+ records with Matplotlib/Seaborn visual diagnostics.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Experience & Education Timeline -->
+    <section id="experience" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">04 · Experience &amp; Education</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Banking experience &amp; qualifications</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Hands-on banking operations, month-end close, reconciliations, corporate credit evaluation, and finance specialization.
+          </p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 text-xs font-extrabold text-mint uppercase tracking-wider pt-0.5">Dec 2024 – Present</div>
+            <div class="md:col-span-9">
+              <h4 class="font-bold text-white text-base">Operations Analyst — Utkarsh Small Finance Bank Ltd. (Varanasi)</h4>
+              <p class="text-sm text-[#9db1c8] mt-1.5 leading-relaxed">
+                Executed Bank &amp; Source-to-GL reconciliations across 15+ accounts during month-end close; automated MIS &amp; exception workflows via Excel Power Query (~40% faster turnaround); led UAT &amp; reconciliation checks for ARX CBS to Infosys Finacle migration; managed daily FD rate updates and monthly user access governance across 25+ banking apps (E-Kuber, SFMS) with 100% on-time audit closure.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 text-xs font-extrabold text-mint uppercase tracking-wider pt-0.5">Apr 2024 – Sep 2024</div>
+            <div class="md:col-span-9">
+              <h4 class="font-bold text-white text-base">Relationship Manager — HDFC Bank Ltd. (Delhi)</h4>
+              <p class="text-sm text-[#9db1c8] mt-1.5 leading-relaxed">
+                Evaluated corporate client financial statements, ratio analysis, cash-flow stress-testing, and DCF/relative valuation modeling to support credit underwriting, risk assessment, and end-to-end approval workflows.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 text-xs font-extrabold text-mint uppercase tracking-wider pt-0.5">2022 – 2024</div>
+            <div class="md:col-span-9">
+              <h4 class="font-bold text-white text-base">PGDM in Finance — G.L. Bajaj Institute of Management and Research</h4>
+              <p class="text-sm text-[#9db1c8] mt-1.5 leading-relaxed">
+                Post Graduate Diploma in Management (Finance) with focus on Financial Statement Analysis, Corporate Finance, Valuation Modeling, and Banking Risk. Certified: <strong class="text-white">NISM Series XV (Equity Research Analyst)</strong> &amp; <strong class="text-white">DCF Valuation Modeling</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start">
+            <div class="md:col-span-3 text-xs font-extrabold text-mint uppercase tracking-wider pt-0.5">2019 – 2022</div>
+            <div class="md:col-span-9">
+              <h4 class="font-bold text-white text-base">Bachelor of Business Administration (BBA), Finance — Mahatma Gandhi Kashi Vidyapeeth (MGKVP)</h4>
+              <p class="text-sm text-[#9db1c8] mt-1.5 leading-relaxed">
+                Undergraduate degree in Finance covering accounting, quantitative finance, management economics, and financial analysis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Core Competencies -->
+    <section id="skills" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">05 · Core Competencies</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tools &amp; analytical skills</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Aligned with Product Control Valuations, financial reporting, and risk governance.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Product Control &amp; Month-End Close</strong>
+            <span class="text-xs text-[#9db1c8]">Source-to-GL reconciliations, variance checks, audit trails</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Excel &amp; Financial Modelling</strong>
+            <span class="text-xs text-[#9db1c8]">Power Query, XLOOKUP, 3-statement models, forecasts</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Banking &amp; Credit Risk</strong>
+            <span class="text-xs text-[#9db1c8]">CASA, NIM, GNPA/NNPA, LDR, CAR, Finacle CBS</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 86%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Valuation &amp; Market Risk</strong>
+            <span class="text-xs text-[#9db1c8]">Beta regression, CAPM, Justified P/B, peer comps, VaR</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 82%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Python / PySpark &amp; SQL</strong>
+            <span class="text-xs text-[#9db1c8]">ETL pipelines, Spark SQL, 150K+ records, SQLite/Parquet</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 76%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-navy-850 border border-navy-700 p-5">
+            <strong class="block text-white font-bold mb-1">Governance &amp; Regulatory Reporting</strong>
+            <span class="text-xs text-[#9db1c8]">User access reviews, RBI filings (E-Kuber, SFMS), UAT</span>
+            <div class="h-2 bg-[#1a3047] rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-skyaccent to-mint rounded-full" style="width: 85%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Live Market Watchlist -->
+    <section id="markets" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-mint text-xs font-extrabold tracking-[0.18em] uppercase">06 · Market Awareness</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Banking stocks &amp; market movement</h2>
+          </div>
+          <p class="text-[#9db1c8] text-sm max-w-xl">
+            Live via TradingView. Separating short-term market noise from underlying fundamentals.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-navy-700 overflow-hidden bg-[#0b1b2c]">
+          <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 border-b border-navy-700">
+            <strong class="text-sm text-white">Market Watchlist</strong>
+            <div class="flex flex-wrap gap-2" id="marketTabs">
+              <button type="button" data-tv="NSE:HDFCBANK" class="mtab active px-3 py-1.5 rounded-lg border border-[#d4f8ee] bg-[#d4f8ee] text-[#062018] text-xs font-bold transition-all">HDFC Bank</button>
+              <button type="button" data-tv="NSE:ICICIBANK" class="mtab px-3 py-1.5 rounded-lg border border-[#29445f] bg-[#10243a] text-[#c4d6e9] text-xs font-bold hover:border-mint transition-all">ICICI Bank</button>
+              <button type="button" data-tv="NSE:NIFTY" class="mtab px-3 py-1.5 rounded-lg border border-[#29445f] bg-[#10243a] text-[#c4d6e9] text-xs font-bold hover:border-mint transition-all">Nifty 50</button>
+              <button type="button" data-tv="NSE:BANKNIFTY" class="mtab px-3 py-1.5 rounded-lg border border-[#29445f] bg-[#10243a] text-[#c4d6e9] text-xs font-bold hover:border-mint transition-all">Bank Nifty</button>
+            </div>
+          </div>
+          <div id="tvBox" class="h-[440px] w-full bg-[#081625]"></div>
+        </div>
+
+        <p class="text-xs text-[#9db1c8] mt-3">
+          Control discipline: always validate pricing feeds, timestamps, and corporate-action adjustments before using market quotes in valuation reports.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 07: Contact Section -->
+    <section id="contact" class="py-16 border-t border-[#17293f]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="rounded-3xl bg-gradient-to-br from-[#173b5d] to-[#10243a] border border-[#315579] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-[#7ef0d4] text-xs font-extrabold tracking-[0.18em] uppercase">07 · Connect</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-3">Have a Product Control or Analyst role?</h2>
+            <p class="text-[#c5d7e8] text-sm sm:text-base leading-relaxed">
+              Reach out for Product Control Valuations, Financial Analysis, or Banking Risk roles — happy to share my reconciled Excel workbook and research decks.
+            </p>
+
+            <div class="flex flex-wrap gap-3 my-6">
+              <a href="mailto:srivastavasajal6393@gmail.com?subject=Analyst%20Opportunity%20for%20Sajal%20Srivastava"
+                 class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-skyaccent to-mint text-navy-950 font-bold text-sm hover:-translate-y-0.5 transition-all">
+                <span>✉️</span><span>Email me</span>
+              </a>
+              <a href="https://wa.me/916388638445" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-800 border border-navy-600 text-white font-bold text-sm hover:border-mint hover:-translate-y-0.5 transition-all">
+                <span>WhatsApp</span>
+              </a>
+              <a href="tel:+916388638445"
+                 class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-navy-600 text-white font-bold text-sm hover:border-mint hover:-translate-y-0.5 transition-all">
+                <span>Call me</span>
+              </a>
+            </div>
+
+            <p class="text-xs text-[#c5d7e8]">
+              📍 Varanasi, India · Open to Pune, Chennai &amp; PAN India · English + Hindi
+            </p>
+          </div>
+
+          <form id="contactForm" class="lg:col-span-5 space-y-3">
+            <input required name="name" type="text" placeholder="Your name"
+                   class="w-full bg-[#081625] border border-navy-600 rounded-xl px-4 py-3 text-sm text-white placeholder-[#7d93ab] focus:outline-none focus:border-mint">
+            <input required name="company" type="text" placeholder="Company / role e.g. Barclays – Product Control Valuations"
+                   class="w-full bg-[#081625] border border-navy-600 rounded-xl px-4 py-3 text-sm text-white placeholder-[#7d93ab] focus:outline-none focus:border-mint">
+            <input name="email" type="email" placeholder="Work email"
+                   class="w-full bg-[#081625] border border-navy-600 rounded-xl px-4 py-3 text-sm text-white placeholder-[#7d93ab] focus:outline-none focus:border-mint">
+            <textarea name="msg" rows="3" placeholder="Hi Sajal, we would like to discuss…"
+                      class="w-full bg-[#081625] border border-navy-600 rounded-xl px-4 py-3 text-sm text-white placeholder-[#7d93ab] focus:outline-none focus:border-mint"></textarea>
+            <button type="submit"
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-skyaccent to-mint text-navy-950 font-bold text-sm hover:-translate-y-0.5 transition-all cursor-pointer">
+              Send inquiry →
+            </button>
+            <div id="formFeedback" class="text-xs text-mint font-medium">Opens your email client — no data stored on site.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-7 border-t border-[#17293f] text-xs text-[#9db1c8] flex flex-wrap justify-between gap-3">
+    <span>© 2026 Sajal Srivastava · PGDM Finance · NISM Series XV · Reconciled Model Data (FY21–25)</span>
+    <span>Excel · Python · PySpark · SQL · Product Control</span>
+  </footer>
+
+  <script>
+    // Mobile menu helper
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const maxScroll = h.scrollHeight - h.clientHeight;
+      if (maxScroll > 0) {
+        document.getElementById('progress').style.width = ((h.scrollTop / maxScroll) * 100) + '%';
+      }
+    });
+
+    // Reveal animations on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // Financial Dashboard Year Toggle (synced with HDFC_Bank_Financial_Model.xlsx)
+    const DASHBOARD_DATA = {
+      FY21: { pat: '₹31,117 Cr', g: '+18.5% YoY', casa: '46.1%', casan: 'Pre-merger deposit mix', nim: '4.10%', nimn: 'Core NIM on assets', gnpa: '1.32%', gnpan: 'Net NPA 0.40% · CAR 18.8%' },
+      FY22: { pat: '₹36,961 Cr', g: '+18.8% YoY', casa: '48.2%', casan: 'Peak CASA share', nim: '4.00%', nimn: 'Stable spread', gnpa: '1.17%', gnpan: 'Net NPA 0.32% · CAR 18.9%' },
+      FY23: { pat: '₹44,109 Cr', g: '+19.3% YoY', casa: '44.4%', casan: 'Pre-merger baseline', nim: '4.10%', nimn: 'Pre-merger peak NIM', gnpa: '1.12%', gnpan: 'Net NPA 0.27% · CAR 19.3%' },
+      FY24: { pat: '₹60,812 Cr', g: '+37.9% YoY (Merger)', casa: '37.8%', casan: 'HDFC Ltd. merger impact', nim: '3.40%', nimn: 'Mortgage book dilution', gnpa: '1.24%', gnpan: 'Net NPA 0.33% · CAR 18.8%' },
+      FY25: { pat: '₹67,347 Cr', g: '+10.7% YoY', casa: '34.8%', casan: 'Funding-mix normalization', nim: '3.50%', nimn: '+10 bps recovery vs FY24', gnpa: '1.33%', gnpan: 'Net NPA 0.43% · CAR 19.6%' }
+    };
+
+    document.getElementById('yearFilter').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('.year-btn').forEach((b) => {
+        b.classList.remove('active', 'bg-[#d8f9ef]', 'text-[#062018]', 'border-[#d8f9ef]');
+        b.classList.add('bg-[#0f2440]', 'text-[#c6d8eb]', 'border-navy-600');
+      });
+      btn.classList.add('active', 'bg-[#d8f9ef]', 'text-[#062018]', 'border-[#d8f9ef]');
+      btn.classList.remove('bg-[#0f2440]', 'text-[#c6d8eb]', 'border-navy-600');
+
+      const d = DASHBOARD_DATA[btn.dataset.y];
+      document.getElementById('kPAT').textContent = d.pat;
+      document.getElementById('kPATg').textContent = d.g;
+      document.getElementById('kCASA').textContent = d.casa;
+      document.getElementById('kCASAn').textContent = d.casan;
+      document.getElementById('kNIM').textContent = d.nim;
+      document.getElementById('kNIMn').textContent = d.nimn;
+      document.getElementById('kGNPA').textContent = d.gnpa;
+      document.getElementById('kGNPAn').textContent = d.gnpan;
+    });
+
+    // Interactive Justified P/B Calculator
+    const rROE = document.getElementById('rROE');
+    const rCOE = document.getElementById('rCOE');
+    const rG = document.getElementById('rG');
+    const oROE = document.getElementById('oROE');
+    const oCOE = document.getElementById('oCOE');
+    const oG = document.getElementById('oG');
+    const pbOut = document.getElementById('pbOut');
+    const pbNote = document.getElementById('pbNote');
+
+    function calcPB() {
+      const roe = parseFloat(rROE.value);
+      const coe = parseFloat(rCOE.value);
+      const g = parseFloat(rG.value);
+
+      oROE.textContent = roe.toFixed(1) + '%';
+      oCOE.textContent = coe.toFixed(1) + '%';
+      oG.textContent = g.toFixed(1) + '%';
+
+      if (coe <= g) {
+        pbOut.textContent = 'N/A';
+        pbNote.textContent = 'Invalid Gordon state: Cost of Equity (Ke) must exceed terminal growth (g). Increase Ke or lower g.';
+        return;
+      }
+
+      let pb = (roe - g) / (coe - g);
+      if (!isFinite(pb) || pb < 0) pb = 0;
+
+      pbOut.textContent = pb.toFixed(2) + '×';
+      pbNote.textContent = `At ${roe.toFixed(1)}% ROE, ${coe.toFixed(1)}% Ke, and ${g.toFixed(1)}% growth, fair value ≈ ${pb.toFixed(2)}× book. Trading above this = rich; below = margin of safety.`;
+    }
+
+    [rROE, rCOE, rG].forEach((el) => el.addEventListener('input', calcPB));
+
+    document.getElementById('presetHdfcBtn').addEventListener('click', () => {
+      rROE.value = 16.3;
+      rCOE.value = 13.5;
+      rG.value = 7.0;
+      calcPB();
+    });
+
+    document.getElementById('resetCalcBtn').addEventListener('click', () => {
+      rROE.value = 16.0;
+      rCOE.value = 12.0;
+      rG.value = 5.0;
+      calcPB();
+    });
+
+    calcPB();
+
+    // TradingView Advanced Chart Widget
+    function loadTV(sym) {
+      const tvBox = document.getElementById('tvBox');
+      tvBox.innerHTML = `
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:calc(100% - 30px);width:100%"></div>
+          <div style="font-size:11px;color:#7d93ab;padding:6px 14px;background:#081625">Live chart by TradingView • ${sym}</div>
+        </div>
+      `;
+      const script = document.createElement('script');
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        autosize: true,
+        symbol: sym,
+        interval: 'D',
+        theme: 'dark',
+        style: '1',
+        locale: 'en',
+        hide_side_toolbar: false,
+        allow_symbol_change: true
+      });
+      tvBox.querySelector('.tradingview-widget-container').appendChild(script);
+    }
+
+    document.getElementById('marketTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('.mtab').forEach((b) => {
+        b.classList.remove('active', 'bg-[#d4f8ee]', 'text-[#062018]', 'border-[#d4f8ee]');
+        b.classList.add('bg-[#10243a]', 'text-[#c4d6e9]', 'border-[#29445f]');
+      });
+      btn.classList.add('active', 'bg-[#d4f8ee]', 'text-[#062018]', 'border-[#d4f8ee]');
+      btn.classList.remove('bg-[#10243a]', 'text-[#c4d6e9]', 'border-[#29445f]');
+      loadTV(btn.dataset.tv);
+    });
+
+    // Contact form mailto handler
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(e.target);
+      const subject = 'Opportunity: ' + (d.get('company') || 'Analyst Role');
+      const body = `Hi Sajal,\n\nI am ${d.get('name') || ''} (${d.get('email') || ''}).\n\n${d.get('msg') || ''}`;
+      document.getElementById('formFeedback').textContent = 'Launching your email client…';
+      window.location.href = `mailto:srivastavasajal6393@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Initialize chart on window load
+    window.addEventListener('load', () => {
+      loadTV('NSE:HDFCBANK');
+    });
+  </script>
+</body>
+</html>
